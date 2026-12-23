@@ -1,0 +1,75 @@
+# Everything on the home page except the "Research" text, which is in _pages/home.md.
+# To add an entry, copy an existing one, paste it at the top of its list and edit.
+
+hero:
+  # The middle line of the headline gets the color gradient.
+  headline: ["Reading the", "history of galaxies,", "star by star"]
+  line: "I'm Avinash CK, a PhD candidate in Astrophysics at INAOE, Mexico. I work with Dr. Divakara Mayya on resolved stellar populations in nearby galaxies, using the James Webb Space Telescope (JWST)."
+  # Two aligned views of the same field. The page fades between them.
+  dust_image: /images/galaxy-dust.webp
+  stars_image: /images/galaxy-stars.webp
+  alt: "Two aligned Webb views of the spiral galaxy NGC 628. In PAH emission, dust traces lacy spiral arms full of round bubbles. In starlight, the arms fade into a smooth disk of countless single stars around a bright core."
+  caption: "NGC 628 observed with JWST, in PAH emission and in resolved stars"
+
+# The first paper is the featured one and needs an image. The rest are listed under it.
+papers:
+  - title: "Mass-Metallicity Relation of the Fossil Disk in Six Nearby Galaxies Using JWST Red Giant Branch Stars"
+    authors: "Avinash CK, Divakara Mayya, Alessandro Bressan, Jairo A. Alzate Trujillo, Léo Girardi, Shaunak Mishra, Bolivia Cuevas-Otahola"
+    venue: "The Astrophysical Journal Letters, 2026"
+    summary: "We present the first mass-metallicity relation for the fossil disk populations of galaxies, measured from red giant branch stars in JWST/NIRCam images. The metallicities are comparable to those of galaxies at redshifts above 8."
+    image: /images/featured-mzr.webp
+    alt: "Plot of metallicity against stellar mass. Six nearby galaxies, shown as violins, rise along a fitted line that sits below the relations measured for present-day and distant galaxies."
+    caption: "Mass-metallicity relation of the fossil disks for an assumed population age of 13 Gyr, compared with published relations at other redshifts."
+    links:
+      - { label: "Journal (open access)", url: "https://doi.org/10.3847/2041-8213/aebc60" }
+      - { label: "arXiv", url: "https://arxiv.org/abs/2611.03961" }
+  - title: "Ages of the resolved stellar populations inside the JWST/MIRI bubbles in NGC 628"
+    authors: "Avinash CK, Divakara Mayya, Alessandro Bressan, Jairo A. Alzate Trujillo, Léo Girardi, Bolivia Cuevas-Otahola"
+    venue: "MNRAS, 2026"
+    summary: "We derive star formation histories for the stellar populations inside MIRI-selected bubbles, using NIRCam photometry and a Bayesian comparison with PARSEC+COLIBRI isochrones. The youngest stars lie preferentially near the bubble shells."
+    links:
+      - { label: "Journal", url: "https://doi.org/10.1093/mnras/stag1185" }
+      - { label: "arXiv", url: "https://arxiv.org/abs/2606.19248" }
+  - title: "Spatially-resolved TRGB JWST color-magnitude diagram as a tool to measure fossil stellar metallicity gradients in disk galaxies: NGC 628"
+    authors: "Avinash CK, Divakara Mayya, Alessandro Bressan, Jairo A. Alzate Trujillo"
+    venue: "The Astrophysical Journal, 2025"
+    summary: "We use the color and magnitude of the tip of the red giant branch (TRGB) in NIRCam filters to map the metallicity of the old stellar population and the extinction across the disk. The metallicity declines smoothly with radius."
+    links:
+      - { label: "Journal", url: "https://doi.org/10.3847/1538-4357/adc105" }
+      - { label: "arXiv", url: "https://arxiv.org/abs/2503.10438" }
+
+software:
+  - name: "PyDOL"
+    icon: stars
+    text: "Python wrapper for DOLPHOT that automates PSF photometry of crowded fields, from calibration to completeness analysis, for JWST/NIRCam, HST/ACS and HST/WFC3."
+    links:
+      - { label: "Documentation", url: "https://pydol.readthedocs.io/en/latest/" }
+  - name: "PISTA"
+    icon: scope
+    text: "Python package for simulating images of resolved stellar populations, developed for the Indian Spectroscopic and Imaging Space Telescope (INSIST)."
+    links:
+      - { label: "Documentation", url: "https://insist.readthedocs.io/en/latest/" }
+      - { label: "Web simulator", url: "https://jack3690-insist-webtools-pista-webtool-d79yxm.streamlitapp.com/" }
+
+about:
+  place: "Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE), Puebla, Mexico"
+  group: { label: "iSPRING research group", url: "https://sites.google.com/view/inaoe-ispring/home" }
+
+background:
+  - when: "2023–present"
+    title: "PhD in Astrophysics"
+    where: "INAOE, Puebla, Mexico"
+  - when: "2021–2023"
+    title: "Research Trainee (Simulations), INSIST"
+    where: "Indian Institute of Astrophysics, Bangalore, India"
+  - when: "2019–2021"
+    title: "MSc in Physics, Astrophysics specialization"
+    where: "Pondicherry University, India"
+  - when: "2016–2019"
+    title: "BSc in Physics"
+    where: "Loyola College, Chennai, India"
+
+profiles:
+  - { label: "Google Scholar", url: "https://scholar.google.com/citations?user=ExgBsZYAAAAJ&hl=en" }
+  - { label: "ORCID", url: "https://orcid.org/0000-0002-7507-7227" }
+  - { label: "GitHub", url: "https://github.com/Jack3690" }

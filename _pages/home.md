@@ -6,7 +6,7 @@ author_profile: true
 title: "About me"
 ---
 
-<div align="justify"> I am a PhD student at Instituto Nacional de Astrofísica, Óptica y Electrónica, Puebla, Mexico. I work in the domain of Extragalactic star formation and galaxy evolution. The stars in nearby galaxies carry a fossil record of cosmic history. Their ages, metallicities, andspatial distributions encode how galaxies assembled their mass, cycled metals through generations of star formation, and responded to stellar feedback over billions of years, while their colors carry the imprint of the dust along each line of sight. With the James Webb Space Telescope and now Roman resolving individual stars across large areas of nearby galaxies, this record can be read across
+<div align="justify"> I am a PhD student at Instituto Nacional de Astrofísica, Óptica y Electrónica, Puebla, Mexico. I work in the domain of Extragalactic star formation and galaxy evolution. The stars in nearby galaxies carry a fossil record of cosmic history. Their ages, metallicities, and spatial distributions encode how galaxies assembled their mass, cycled metals through generations of star formation, and responded to stellar feedback over billions of years, while their colors carry the imprint of the dust along each line of sight. With the James Webb Space Telescope and now Roman resolving individual stars across large areas of nearby galaxies, this record can be read across
 an enormous range of galaxy types and environments. My research is built around developing the photometric tools to measure it and applying them to questions of chemical enrichment, mass assembly, stellar feedback, and dust in nearby galaxies.. </div>
 
 ## **Indian Spectroscopic and Imaging Space Telescope (INSIST)**

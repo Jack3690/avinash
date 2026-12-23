@@ -1,0 +1,197 @@
+<!doctype html>
+{%- assign p = site.data.portfolio %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}, PhD candidate in Astrophysics</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/social.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/poppins-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#main">{{ site.author.name }}</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#software">Software</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <figure class="galaxy">
+    <div class="sky" role="img" aria-label="{{ p.hero.alt }}">
+      <img src="{{ p.hero.dust_image | relative_url }}" width="1543" height="510" alt="">
+      <img id="stars" src="{{ p.hero.stars_image | relative_url }}" width="1543" height="510" alt="">
+    </div>
+    <figcaption class="wrap">
+      <p>{{ p.hero.caption }}</p>
+      <div class="fade" id="fade" hidden>
+        <button id="play" type="button" aria-label="Pause the fade">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-play" d="M8 4.500v15l12-7.500z"/></svg>
+        </button>
+        <span aria-hidden="true">PAH emission</span>
+        <input id="mix" type="range" min="0" max="100" value="0" aria-label="Fade from PAH emission to stars">
+        <span aria-hidden="true">Stars</span>
+      </div>
+    </figcaption>
+  </figure>
+
+  <section id="about" class="wrap hero">
+    <div>
+      <h1>{{ p.hero.headline[0] }} <span class="grad">{{ p.hero.headline[1] }}</span> {{ p.hero.headline[2] }}</h1>
+      <p class="line">{{ p.hero.line }}</p>
+    </div>
+    <div class="card">
+      <img src="{{ site.author.avatar | relative_url }}" width="381" height="415" alt="Portrait of {{ site.author.name }}">
+      <h3>{{ site.author.name }}</h3>
+      <p class="meta">{{ p.about.place }}</p>
+      <p class="group"><a href="{{ p.about.group.url }}">{{ p.about.group.label }}</a></p>
+      <ul>
+        {%- if site.author.email %}
+        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+        {%- endif %}
+        {%- for k in p.profiles %}
+        <li><a href="{{ k.url }}">{{ k.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="background">
+      <h2 class="sub">Education and experience</h2>
+      <ol class="path">
+        {%- for e in p.background %}
+        <li><span class="when">{{ e.when }}</span><p class="what">{{ e.title }}</p><p class="where">{{ e.where }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+
+  <section id="research" class="wrap research">
+    <h2>Research</h2>
+    <div class="prose">{{ content }}</div>
+  </section>
+
+  {%- assign f = p.papers[0] %}
+  <section id="publications" class="wrap">
+    <h2>Featured paper</h2>
+    <article class="featured">
+      <figure>
+        <a href="{{ f.links[0].url }}"><img src="{{ f.image | relative_url }}" width="1400" height="953" loading="lazy" alt="{{ f.alt }}"></a>
+        <figcaption>{{ f.caption }}</figcaption>
+      </figure>
+      <div>
+        <p class="venue">{{ f.venue }}</p>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.summary }}</p>
+        <p class="meta">{{ f.authors }}</p>
+        <p class="links">{% for k in f.links %}<a href="{{ k.url }}">{{ k.label }}</a> {% endfor %}</p>
+      </div>
+    </article>
+
+    <h2 class="sub">More publications</h2>
+    <div class="papers">
+      {%- for a in p.papers offset:1 %}
+      <article>
+        <p class="venue">{{ a.venue }}</p>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.summary }}</p>
+        <p class="meta">{{ a.authors }}</p>
+        <p class="links">{% for k in a.links %}<a href="{{ k.url }}">{{ k.label }}</a> {% endfor %}</p>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="more"><a href="{{ p.profiles[0].url }}">See all publications on Google Scholar</a></p>
+  </section>
+
+  <section id="software" class="wrap software">
+    <h2>Software</h2>
+    <ul class="tools">
+      {%- for s in p.software %}
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          {%- case s.icon -%}
+          {%- when 'stars' -%}<path d="M9 4c.6 4 2 5.400 6 6-4 .6-5.400 2-6 6-.6-4-2-5.400-6-6 4-.6 5.400-2 6-6z"/><path d="M18 14c.3 2 1 2.700 3 3-2 .3-2.700 1-3 3-.3-2-1-2.700-3-3 2-.3 2.700-1 3-3z"/>
+          {%- when 'scope' -%}<path d="M4 13 17 5l3 5-13 8z"/><path d="M12 15v6M9 21h6"/>
+          {%- endcase -%}
+        </svg>
+        <div>
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.text }}</p>
+          <p class="links">{% for k in s.links %}<a href="{{ k.url }}">{{ k.label }}</a> {% endfor %}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="wrap">{{ site.author.name }}, {{ site.time | date: "%Y" }}</p>
+</footer>
+
+<script>
+(function () {
+  var stars = document.getElementById('stars'), mix = document.getElementById('mix'), play = document.getElementById('play');
+  var FADE = 3600, HOLD = 1800, CYCLE = 2 * (FADE + HOLD); // milliseconds: dust, fade, stars, fade back
+  var playing = false, visible = true, t = 0, last = 0, frame = 0;
+  document.getElementById('fade').hidden = false;
+
+  function show(v) { // 0 = dust, 1 = stars
+    stars.style.opacity = v;
+    mix.setAttribute('aria-valuetext', Math.round(v * 100) + '% stars');
+  }
+  function level(t) {
+    var x = t < HOLD ? 0 : t < HOLD + FADE ? (t - HOLD) / FADE : t < 2 * HOLD + FADE ? 1 : 1 - (t - 2 * HOLD - FADE) / FADE;
+    return x * x * (3 - 2 * x);
+  }
+  function tick(now) {
+    t = (t + Math.min(now - last, 100)) % CYCLE;
+    last = now;
+    var v = level(t);
+    mix.value = v * 100;
+    show(v);
+    frame = requestAnimationFrame(tick);
+  }
+  function run() {
+    cancelAnimationFrame(frame);
+    if (playing && visible) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }
+  function setPlaying(on) {
+    playing = on;
+    play.classList.toggle('on', on);
+    play.setAttribute('aria-label', on ? 'Pause the fade' : 'Play the fade');
+    run();
+  }
+  play.addEventListener('click', function () {
+    if (!playing) { // carry on from wherever the slider was left
+      var v = mix.value / 100;
+      t = HOLD;
+      while (t < HOLD + FADE && level(t) < v) t += 20;
+    }
+    setPlaying(!playing);
+  });
+  mix.addEventListener('input', function () { setPlaying(false); show(mix.value / 100); });
+  new IntersectionObserver(function (e) { visible = e[0].isIntersecting; run(); }).observe(stars);
+
+  mix.value = 0;
+  show(0);
+  setPlaying(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+})();
+</script>
+</body>
+</html>
